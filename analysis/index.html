@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who answers in Ploy’s community · analysis for Ploy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f4;
+    --surface: #fff;
+    --ink: #212121;
+    --ink-2: #555;
+    --line: #e3e3e3;
+    --two: #0a0d27;
+    --staff: #5b8def;
+    --member: #7cb518;
+    --ink-green: #273416;
+    --pink: #ffb8fc;
+    --ink-pink: #9a0103;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Geist, system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; }
+  .back { display: inline-block; font-size: 16px; color: var(--ink-2); text-decoration: none; padding: 6px 0; }
+  .back:hover, .back:focus-visible { color: var(--ink); text-decoration: underline; }
+  h1 {
+    font-family: Anton, "Arial Narrow", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(40px, 7.4vw, 88px);
+    line-height: 0.95;
+    margin: 28px 0 24px;
+    max-width: 12em;
+  }
+  h2 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 72px 0 16px; max-width: 24em; }
+  p, ul { max-width: 38em; margin: 0 0 18px; }
+  ul { padding-left: 1.2em; }
+  li { margin-bottom: 10px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  figure { margin: 36px 0 32px; background: var(--surface); border-radius: 12px; padding: 32px; }
+  figcaption { color: var(--ink-2); font-size: 16px; margin-top: 20px; max-width: 44em; }
+
+  .who { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+  .waffle { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 5px; }
+  .waffle i, .pips i, .key i { display: block; aspect-ratio: 1; border-radius: 3px; }
+  .two { background: var(--two); }
+  .staff { background: var(--staff); }
+  .member { background: var(--member); box-shadow: 0 0 0 3px var(--ink-green); position: relative; z-index: 1; }
+  .none { background: var(--pink); border: 2px solid var(--ink-pink); }
+  .key { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: none; }
+  .key li { display: grid; grid-template-columns: 18px 2.2ch minmax(0, 1fr); gap: 12px; align-items: baseline; margin: 0; }
+  .key i { width: 18px; align-self: center; }
+  .key .member { box-shadow: 0 0 0 2px var(--ink-green); }
+  .key b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+  .pips { display: grid; grid-template-columns: repeat(22, minmax(0, 28px)); gap: 6px; }
+  .pips i { border-radius: 50%; }
+  .months { display: grid; gap: 10px; }
+  .m { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 2.5ch; gap: 14px; align-items: center; }
+  .m b { display: block; height: 22px; background: var(--ink); border-radius: 3px; min-width: 2px; }
+  .m em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .m:last-child b { background: transparent; min-width: 0; }
+
+  .next { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; letter-spacing: 0; text-decoration: none; padding: 14px 24px; border-radius: 100rem; margin: 6px 0 0; }
+  .next:hover, .next:focus-visible { background: #000; outline: 2px solid var(--ink); outline-offset: 2px; }
+  .method { color: var(--ink-2); font-size: 16px; }
+  .method li { margin-bottom: 8px; }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+
+  @media (max-width: 760px) {
+    .page { padding: 16px 16px 32px; }
+    body { font-size: 17px; }
+    h1 { margin-top: 16px; }
+    h2 { font-size: 24px; margin-top: 56px; }
+    figure { padding: 20px 16px; margin: 28px 0; }
+    .who { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .waffle { gap: 4px; }
+    .waffle i { border-radius: 2px; }
+    .waffle .none { border-width: 1.5px; }
+    .waffle .member { box-shadow: 0 0 0 2px var(--ink-green); }
+    .pips { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+    .m { grid-template-columns: 5.4em minmax(0, 1fr) 2.5ch; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">← Three prototypes for Ploy</a>
+
+  <h1>Members started 67 threads. Another member answered first once.</h1>
+  <p>I read all 102 public threads on <a href="https://community.ploy.ai">community.ploy.ai</a> on 4 December 2026 and counted who gave the first reply to each. Ploy staff started 35 of them. This is what happened to the 67 that members started.</p>
+
+  <figure>
+    <div class="who">
+      <div class="waffle" role="img" aria-label="67 member threads: 36 answered first by Jason or Bryant, 14 by other Ploy staff, 1 by another member, 16 with no reply"><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="two"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="member"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i></div>
+      <ul class="key">
+        <li><i class="two"></i><b>36</b><span>Jason or Bryant replied first</span></li>
+        <li><i class="staff"></i><b>14</b><span>one of eight other Ploy staff replied first</span></li>
+        <li><i class="member"></i><b>1</b><span>another member replied first</span></li>
+        <li><i class="none"></i><b>16</b><span>no reply</span></li>
+      </ul>
+    </div>
+    <figcaption>The one: on 19 August a member answered <a href="https://community.ploy.ai/06-ploy-support/promo-credit-missing-after-upgrading-to-pro-1787162366-173789">another member’s question about a promo code</a> two minutes after it was posted.</figcaption>
+  </figure>
+
+  <h2>Support is fast because the team does all of it</h2>
+  <p>A member’s question in #ploy-support gets its first reply in a median of 39 minutes. 12 of the 23 answered ones got it within the hour. That is good support.</p>
+  <p>It is also two people. Across every thread that got a reply, 61 in all, Jason on the Ploy team or Bryant Chou, the CEO, replied first in 37. Of the 136 replies written by someone other than the thread’s author, Ploy staff wrote 115 and members wrote 21.</p>
+  <p>Members do speak up when Ploy posts. Seven of the eight first replies that came from members were on threads a staff member started. Six different members have given a first reply at least once. They are the place to start if the goal in the <a href="https://jobs.ashbyhq.com/ployai/9dcda264-9248-4aed-a637-775489cae601">posting</a> is to turn power users into advocates.</p>
+
+  <h2>Ten member introductions are still waiting</h2>
+  <p>#introductions holds 36 posts. 14 are Ploy staff introducing themselves. The other 22 are members.</p>
+  <figure>
+    <div class="pips" role="img" aria-label="22 member introductions: 12 got a reply, 10 did not"><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="staff"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i></div>
+    <figcaption><span class="num">12</span> got a reply, every first one from Ploy staff. <span class="num">10</span> did not. Eight of those ten got emoji reactions.</figcaption>
+  </figure>
+  <p>One of the ten is a founder who wrote on 12 August that he wanted to learn how to become <a href="https://community.ploy.ai/02-introductions/building-clairemed-ai-with-ploy-1786571311-489979">a proper power user</a>. Two more are agency people: <a href="https://community.ploy.ai/02-introductions/introducing-a-b2b-saas-marketing-agency-founder-1786639475-206159">the founder of a B2B SaaS marketing agency</a> and <a href="https://community.ploy.ai/02-introductions/introducing-a-paid-social-leader-building-with-ploy-1786586142-326499">the head of paid social at a demand gen agency</a>.</p>
+
+  <h2>Agencies are in the room, with no room of their own</h2>
+  <p>The posting gives agencies special focus. Seven members say in public threads that they build on Ploy for clients or work at an agency. One wants to manage <a href="https://community.ploy.ai/06-ploy-support/does-ploy-have-an-mcp-or-api-1789580505-713469">about 100 clients</a> on it.</p>
+  <p>Five of the seven hit something only an agency hits: an API for client requests, <a href="https://community.ploy.ai/06-ploy-support/how-to-whitelist-emails-sent-by-a-ploy-site-1787158448-834109">client-branded emails</a>, <a href="https://community.ploy.ai/06-ploy-support/can-i-transfer-sites-after-publishing-from-my-account-1788969611-651719">moving a finished site to the client’s account</a>, <a href="https://community.ploy.ai/04-built-with-ploy/fundamental-s-rebuilt-social-impact-venture-studio-website-1793811515-960589">images lost in a handover</a>, and <a href="https://community.ploy.ai/05-feedback-and-requests/provide-credit-usage-reports-by-workspace-1791457301-680629">usage by workspace for invoicing</a>.</p>
+  <p>What exists for them today: a <a href="https://ploy.ai/agencies">directory of four studios</a> whose “Become a Partner” button opens the contact form, and a community with five public spaces, none for partners. Corey Haines of Conversion Factory has his name on 4 of the 47 <a href="https://ploy.ai/ploybooks">PloyBooks</a> and co-hosted a <a href="https://ploy.ai/webinars">webinar</a>. Conversion Factory is not in the directory.</p>
+  <a class="next" href="../tool/">See all seven in Partner Pipeline</a>
+
+  <h2>The door is in the docs</h2>
+  <p>I found the community link on <a href="https://docs.ploy.ai">docs.ploy.ai</a>. I did not find one in the HTML of <a href="https://ploy.ai">ploy.ai</a>’s home, pricing, agencies, careers, about, webinars, PloyBooks or blog pages. Each public channel shows 112 to 114 members.</p>
+  <figure>
+    <div class="months" role="img" aria-label="New public threads per month in 2026: August 54, September 16, October 15, November 17, 1 to 4 December 0"><div class="m"><span>August</span><b style="width:100.0%"></b><em>54</em></div><div class="m"><span>September</span><b style="width:29.6%"></b><em>16</em></div><div class="m"><span>October</span><b style="width:27.8%"></b><em>15</em></div><div class="m"><span>November</span><b style="width:31.5%"></b><em>17</em></div><div class="m"><span>1 to 4 December</span><b style="width:0.0%"></b><em>0</em></div></div>
+    <figcaption>New public threads, 2026. 29 of August’s 54 came on 12 and 13 August. The newest thread on the mirror is from 27 November.</figcaption>
+  </figure>
+
+  <h2>Where I would start</h2>
+  <ul>
+    <li>Reply to the ten waiting introductions this week, and introduce each person to one other member by name.</li>
+    <li>Ask the six members who have already answered first to take a weekday each, and credit them in public.</li>
+    <li>Open a partners space, invite the seven, and take their five agency asks to product as one list.</li>
+    <li>Put the community link in the app, the site footer and the onboarding email.</li>
+  </ul>
+
+  <h2>How I counted</h2>
+  <ul class="method">
+    <li>Everything comes from public pages read without logging in on 4 December 2026. I did not join the Slack. A member with no public reply may have been welcomed in a direct message.</li>
+    <li>The thread list is the one embedded in the community homepage: 102 threads, the same 102 as the site’s sitemap. The sidebar counters on the site add up to 110. Replies come from the 61 thread pages that have them, 214 replies in all. Five pages show one reply more or fewer than the list says.</li>
+    <li>“First reply” is the earliest reply from anyone other than the thread’s author.</li>
+    <li>Ploy staff are the 13 people whose own introduction says they work at Ploy, plus Jason, who posts <a href="https://community.ploy.ai/01-announcements/ploy-launches-its-slack-integration-1793722920-052339">product announcements</a>, and the member shown as “bryant”, who <a href="https://community.ploy.ai/01-announcements/use-request-headers-to-build-localized-ploy-pages-1792790401-329949">posts them too</a> and whom I take to be Bryant Chou. Everyone else is counted as a member.</li>
+    <li>PloyBook bylines were read from the 47 cards on ploy.ai/ploybooks.</li>
+  </ul>
+
+  <footer>Prototype built by <a href="https://www.linkedin.com/in/priyarosenyc/">Priya Rose</a> for the Ploy team. Not affiliated with Ploy.</footer>
+</main>
+</body>
+</html>

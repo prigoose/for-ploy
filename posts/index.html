@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three LinkedIn drafts · prototype for Ploy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f4;
+    --surface: #fff;
+    --ink: #212121;
+    --ink-2: #555;
+    --line: #e3e3e3;
+    --yellow: #fffa64;
+    --ink-yellow: #441f16;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Geist, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  button, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 40px; }
+  .back { display: inline-block; font-size: 16px; color: var(--ink-2); text-decoration: none; padding: 6px 0; }
+  .back:hover, .back:focus-visible { color: var(--ink); text-decoration: underline; }
+  h1 {
+    font-family: Anton, "Arial Narrow", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(40px, 7.4vw, 88px);
+    line-height: 0.95;
+    margin: 28px 0 20px;
+  }
+  .lede { max-width: 40em; margin: 0 0 40px; }
+  .lede mark { background: var(--yellow); color: var(--ink-yellow); padding: 1px 8px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  .draft {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px 40px;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 12px;
+  }
+  .draft h2 { grid-column: 1 / -1; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  textarea {
+    display: block; width: 100%; resize: vertical; overflow: hidden;
+    background: #fafafa; border: 1px solid #c4c4c4; border-radius: 8px;
+    padding: 16px 18px; font-size: 17px; line-height: 1.5; margin: 0 0 14px;
+  }
+  textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .btn {
+    background: var(--ink); color: #fff; border: 1px solid var(--ink);
+    font-weight: 600; font-size: 16px; letter-spacing: 0;
+    padding: 13px 24px; border-radius: 100rem; cursor: pointer; min-width: 8em;
+  }
+  .btn:hover { background: #000; }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .notes h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  .notes p { margin: 0 0 18px; font-size: 16px; color: var(--ink-2); }
+  .notes a { color: var(--ink); }
+
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+
+  @media (max-width: 860px) {
+    .page { padding: 16px 16px 32px; }
+    h1 { margin-top: 16px; }
+    .lede { margin-bottom: 28px; }
+    .draft { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+    .draft h2 { font-size: 24px; }
+    textarea { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">← Three prototypes for Ploy</a>
+
+  <h1>Three LinkedIn drafts</h1>
+  <p class="lede">Written by Priya Rose in the first person for Will Gao, who co-hosted three of the five sessions on <a href="https://ploy.ai/webinars">ploy.ai/webinars</a>. <mark>Drafts. Ploy has not published them.</mark></p>
+
+  <section class="draft">
+    <h2>A call for agency hosts</h2>
+    <div>
+      <textarea id="t1" aria-label="Draft: a call for agency hosts" spellcheck="true">I have co-hosted three Ploy webinars. In each one, the guest did the teaching.
+
+→ Alex Lindahl from Clay built custom lead magnets.
+→ Jack Gashi from Avoca walked through an AI-native ABM machine.
+→ Corey Haines from Conversion Factory ran SEO and AEO at scale.
+
+Now I want agencies in that seat.
+
+If you build on Ploy for clients, host a session with us. It can be a workshop for other builders, a private session for your own clients, or a meetup in your city. You pick the PloyBook. We bring the invite page, the deck and the recording.
+
+Comment "host" or message me and I will send the details.
+
+The recordings: ploy.ai/webinars</textarea>
+      <div class="actions"><button type="button" class="btn" data-copy="t1">Copy</button></div>
+    </div>
+    <div class="notes">
+      <h3>Sourced</h3>
+      <p>The three sessions, guests and topics are as listed on <a href="https://ploy.ai/webinars">ploy.ai/webinars</a> on 4 December 2026. Workshops, client sessions and local meetups are the three event types named in the <a href="https://jobs.ashbyhq.com/ployai/9dcda264-9248-4aed-a637-775489cae601">Founding Community Lead posting</a>.</p>
+      <h3>New promise</h3>
+      <p>A host program, and what Ploy brings to each session. Neither exists in public today. <a href="../tool/">Partner Pipeline</a> lists seven members to invite first.</p>
+    </div>
+  </section>
+
+  <section class="draft">
+    <h2>A member’s rebuild, in his numbers</h2>
+    <div>
+      <textarea id="t2" aria-label="Draft: a member’s rebuild, in his numbers" spellcheck="true">A former Webflow engineer rebuilt a Toronto comedy theatre's website on Ploy. He posted the results in our community.
+
+→ Moved off Squarespace
+→ Performance went from 16 to 100
+→ Shows now appear in Google Events
+→ Tickets sell on the site through an Eventbrite feed
+→ Next term's classes almost sold out
+
+Nine weeks, no ads. He says he did not read a line of code.
+
+Mark worked on Webflow for eight years and now builds only on Ploy. In October he offered to walk another member through his results.
+
+His post: community.ploy.ai/02-introductions/rebuilding-a-toronto-theatre-website-for-growth-1787588260-226119
+
+The site: socap.ca</textarea>
+      <div class="actions"><button type="button" class="btn" data-copy="t2">Copy</button></div>
+    </div>
+    <div class="notes">
+      <h3>Sourced</h3>
+      <p>Every number is Mark’s own, from his <a href="https://community.ploy.ai/02-introductions/rebuilding-a-toronto-theatre-website-for-growth-1787588260-226119">introduction on 24 August</a>. The eight years at Webflow and the offer to another member are from <a href="https://community.ploy.ai/04-built-with-ploy/will-moving-our-wordpress-site-to-ploy-hurt-seo-1792423339-216129">a thread on 20 October</a>.</p>
+      <h3>Before posting</h3>
+      <p>Ask Mark and the theatre. The figures are three months old, so ask him for current ones.</p>
+    </div>
+  </section>
+
+  <section class="draft">
+    <h2>An open door to the community</h2>
+    <div>
+      <textarea id="t3" aria-label="Draft: an open door to the community" spellcheck="true">You can read Ploy's community before you join it.
+
+Every public thread from our Slack is mirrored at community.ploy.ai. No login. We built the mirror on Ploy: a Slack bot, an API and PloyDB.
+
+What you will find:
+
+→ Support questions and the answers they got
+→ Sites people shipped: a Swedish horror streaming service, a Toronto comedy theatre, a venture studio in Latin America
+→ Feature requests, and what we said back
+
+If you build on Ploy, come and introduce yourself. Say what you are building and we will introduce you to someone working on the same thing.
+
+community.ploy.ai</textarea>
+      <div class="actions"><button type="button" class="btn" data-copy="t3">Copy</button></div>
+    </div>
+    <div class="notes">
+      <h3>Sourced</h3>
+      <p>The mirror and how it was built are described in <a href="https://community.ploy.ai/04-built-with-ploy/a-public-community-built-entirely-with-ploy-1786375997-235189">a thread from 10 August</a>. The three sites come from member posts: <a href="https://community.ploy.ai/02-introductions/building-a-swedish-horror-streaming-service-with-ploy-1786602792-465059">streaming service</a>, <a href="https://community.ploy.ai/02-introductions/rebuilding-a-toronto-theatre-website-for-growth-1787588260-226119">theatre</a>, <a href="https://community.ploy.ai/04-built-with-ploy/fundamental-s-rebuilt-social-impact-venture-studio-website-1793811515-960589">venture studio</a>.</p>
+      <h3>New promise</h3>
+      <p>“We will introduce you to someone.” Ten of 22 member introductions have no reply today, so someone has to own this first. The count is in the <a href="../analysis/">analysis</a>.</p>
+    </div>
+  </section>
+
+  <footer>Prototype built by <a href="https://www.linkedin.com/in/priyarosenyc/">Priya Rose</a> for the Ploy team. Not affiliated with Ploy.</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var timers = {};
+  function fit(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  var areas = Array.prototype.slice.call(document.querySelectorAll('textarea'));
+  function refresh() { areas.forEach(fit); }
+  areas.forEach(function (t) {
+    t.addEventListener('input', function () { fit(t); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.getAttribute('data-copy'));
+      function done() {
+        b.textContent = 'Copied';
+        clearTimeout(timers[t.id]);
+        timers[t.id] = setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+      }
+      function fallback() {
+        t.focus(); t.select();
+        try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+        done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t.value).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+  refresh();
+  window.addEventListener('resize', refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+})();
+</script>
+</body>
+</html>

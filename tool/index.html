@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partner Pipeline · prototype for Ploy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f4;
+    --surface: #fff;
+    --ink: #212121;
+    --ink-2: #555;
+    --line: #e3e3e3;
+    --pink: #ffb8fc;
+    --ink-pink: #9a0103;
+    --green: #d1f48c;
+    --ink-green: #273416;
+    --yellow: #fffa64;
+    --ink-yellow: #441f16;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Geist, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; }
+  button, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 28px 32px 40px; }
+  .back { display: inline-block; font-size: 16px; color: var(--ink-2); text-decoration: none; padding: 6px 0; }
+  .back:hover, .back:focus-visible { color: var(--ink); text-decoration: underline; }
+  h1 {
+    font-family: Anton, "Arial Narrow", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(40px, 6.4vw, 80px);
+    line-height: 0.95;
+    margin: 28px 0 20px;
+    max-width: 13em;
+  }
+  .lede { max-width: 44em; margin: 0 0 36px; }
+
+  .board { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: background-color .12s, color .12s;
+  }
+  .row .name { font-weight: 600; font-size: 18px; }
+  .row .signal { grid-column: 1; color: var(--ink-2); font-size: 16px; }
+  .row .mark {
+    grid-column: 2; grid-row: 1 / span 2;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 16px; font-weight: 600; line-height: 1;
+    background: transparent; color: transparent;
+  }
+  .row.invited .mark { background: var(--green); color: var(--ink-green); }
+  .row:hover { background: #ebebeb; }
+  .row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .row[aria-current="true"] { background: var(--ink); color: #fff; }
+  .row[aria-current="true"] .signal { color: #d9d9d9; }
+  .row .chev { display: none; }
+
+  .detail { background: var(--surface); border-radius: 12px; padding: 32px 36px 36px; }
+  .detail h2 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .detail .who { color: var(--ink-2); margin: 0 0 24px; }
+  .facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 36px; margin: 0 0 28px; }
+  .facts h3, .invite h3 { font-size: 16px; line-height: 26px; font-weight: 600; margin: 0 0 6px; }
+  .facts p { margin: 0; }
+  .facts a { text-underline-offset: 3px; }
+  .ask h3 span {
+    display: inline-block; background: var(--pink); color: var(--ink-pink);
+    border-radius: 100rem; padding: 0 10px; font-weight: 600;
+  }
+  .offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 14px; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .seg button {
+    background: var(--surface); border: 1px solid #b3b3b3; border-radius: 100rem;
+    padding: 9px 18px; font-weight: 600; font-size: 16px; cursor: pointer;
+  }
+  .seg button:hover { border-color: var(--ink); }
+  .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .offer a { text-underline-offset: 3px; }
+  .invite { border-top: 1px solid var(--line); padding-top: 24px; }
+  .invite h3 span {
+    background: var(--yellow); color: var(--ink-yellow);
+    border-radius: 100rem; padding: 0 10px; font-weight: 500; margin-left: 6px; display: inline-block;
+  }
+  textarea {
+    display: block; width: 100%; min-height: 200px; resize: none; overflow: hidden;
+    background: #fafafa; border: 1px solid #c4c4c4; border-radius: 8px;
+    padding: 16px 18px; font-size: 17px; line-height: 1.5; margin: 0 0 14px;
+  }
+  textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    background: var(--ink); color: #fff; border: 1px solid var(--ink);
+    font-weight: 600; font-size: 16px; letter-spacing: 0;
+    padding: 13px 24px; border-radius: 100rem; cursor: pointer; min-width: 8.5em;
+  }
+  .btn:hover { background: #000; }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .btn.ghost { background: var(--surface); color: var(--ink); border-color: #b3b3b3; }
+  .btn.ghost:hover { border-color: var(--ink); background: var(--surface); }
+  .btn.ghost[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--ink-green); }
+  .caveat { color: var(--ink-2); font-size: 16px; margin: 16px 0 0; }
+
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+
+  @media (max-width: 860px) {
+    .page { padding: 16px 16px 32px; }
+    h1 { margin-top: 16px; }
+    .lede { margin-bottom: 24px; }
+    .board { grid-template-columns: minmax(0, 1fr); }
+    .row { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .row .chev { display: block; grid-column: 3; grid-row: 1 / span 2; font-size: 22px; line-height: 1; transition: transform .15s; }
+    .row[aria-current="true"] .chev { transform: rotate(180deg); }
+    .detail { padding: 22px 18px 24px; margin: 2px 0 8px; }
+    .detail h2 { font-size: 26px; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    textarea { padding: 14px; }
+    .btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../">← Three prototypes for Ploy</a>
+
+  <h1>Seven community members already do client work</h1>
+  <p class="lede">Five say they build on Ploy for clients. Two more run or work at an agency. Each said so in a public thread on <a href="https://community.ploy.ai">community.ploy.ai</a>. Ploy’s <a href="https://ploy.ai/agencies">partner directory</a> lists four studios, and none of the businesses these seven name is among them. Read on 4 December 2026.</p>
+
+  <div class="board">
+    <ul class="list" id="list"></ul>
+
+    <section class="detail" id="detail" aria-live="polite">
+      <h2 id="d-name"></h2>
+      <p class="who" id="d-who"></p>
+
+      <div class="facts">
+        <div>
+          <h3>Said in public</h3>
+          <p id="d-said"></p>
+        </div>
+        <div class="ask">
+          <h3><span id="d-asklabel"></span></h3>
+          <p id="d-ask"></p>
+        </div>
+      </div>
+
+      <div class="invite">
+        <h3><label for="draft">Invite</label><span>Draft, not sent</span></h3>
+        <div class="offer">
+          <span>Offer a</span>
+          <div class="seg" id="seg" role="group" aria-label="First session to offer">
+            <button type="button" data-fmt="workshop">Workshop</button>
+            <button type="button" data-fmt="client">Client session</button>
+            <button type="button" data-fmt="meetup">Local meetup</button>
+          </div>
+          <span id="d-session"></span>
+        </div>
+        <textarea id="draft" spellcheck="true"></textarea>
+        <div class="actions">
+          <button type="button" class="btn" id="copy">Copy</button>
+          <button type="button" class="btn ghost" id="invited" aria-pressed="false">Mark invited</button>
+        </div>
+        <p class="caveat">The partner track, and what Ploy brings to a session, are my proposals. Ploy has not offered them.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>Prototype built by <a href="https://www.linkedin.com/in/priyarosenyc/">Priya Rose</a> for the Ploy team. Not affiliated with Ploy.</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var C = 'https://community.ploy.ai/';
+  var P = 'https://ploy.ai/ploybooks/';
+
+  function link(text, url) { return '<a href="' + url + '">' + text + '</a>'; }
+
+  var PEOPLE = [
+    {
+      id: 'danny', name: 'Danny B.', first: 'Danny',
+      who: 'Manages client sites and wants to bring about 100 of them to Ploy',
+      signal: 'Wants an API for client requests',
+      said: 'On 16 September he wrote that he is looking to manage about 100 clients under Ploy and is doing them one by one. ' + link('Thread', C + '06-ploy-support/does-ploy-have-an-mcp-or-api-1789580505-713469'),
+      askLabel: 'Asked for an MCP or API',
+      ask: 'His team takes client requests in ClickUp and Slack and wants to publish them the way it does on WordPress. On 7 October Bryant offered to switch MCP on for his account. The public thread ends there. ' + link('Thread', C + '06-ploy-support/any-update-on-mcp-or-api-support-1791305492-232259'),
+      pb: { title: 'Migrate a CMS into PloyDB', slug: 'cms-migration-to-ploydb' },
+      fmt: 'client',
+      open: 'You wrote in #ploy-support that you want to manage about 100 clients on Ploy, and that your team wants to publish client requests straight from ClickUp and Slack.\n\nBryant offered to switch MCP on for your account on 7 October. Is it on, and does it do what you need?',
+      bridge: 'We are starting a partner track for people who build on Ploy for clients, and I would like you in the first group.'
+    },
+    {
+      id: 'tom', name: 'tom', first: 'Tom',
+      who: 'Runs a small web agency on the side, on two $300 a month plans',
+      signal: 'Wants client-branded emails',
+      said: 'On 19 August he wrote that he runs a small side web agency and has clients he wants to move to Ploy. Two days later he said he was on two separate $300 a month plans. ' + link('Agency', C + '06-ploy-support/how-to-whitelist-emails-sent-by-a-ploy-site-1787158448-834109') + ' · ' + link('Plans', C + '02-introductions/meet-ploy-s-platform-engineering-team-1787343671-198909'),
+      askLabel: 'Asked for client-branded emails',
+      ask: 'Contact form notifications on client sites arrive with Ploy branding. He called it his number one complaint. He was pointed to a separate Resend account and said he had hoped for a template instead. His own ' + link('introduction', C + '02-introductions/sharing-my-redesigned-side-sites-and-startup-project-1787348543-748799') + ' has no reply.',
+      pb: { title: 'Rebuild your site on Ploy', slug: 'rebuild-site' },
+      fmt: 'client',
+      open: 'You told us in August that you are on two $300 plans and moving your agency’s clients to Ploy, and that Ploy-branded contact form emails were your number one complaint.\n\nLorenzo pointed you to Resend. Did that solve it for client sites, or do you still want a default template you can brand?',
+      bridge: 'We are starting a partner track for people who build on Ploy for clients, and I would like you in the first group.'
+    },
+    {
+      id: 'mark', name: 'Mark', first: 'Mark',
+      who: 'Former Webflow engineer who now builds client sites only on Ploy',
+      signal: 'Wants to hand sites to clients',
+      said: 'His introduction on 24 August describes moving a Toronto comedy theatre from Squarespace to Ploy, with performance going from 16 to 100. It drew 13 replies, the most of any introduction. In October he offered to show another member his results. ' + link('Introduction', C + '02-introductions/rebuilding-a-toronto-theatre-website-for-growth-1787588260-226119') + ' · ' + link('Offer', C + '04-built-with-ploy/will-moving-our-wordpress-site-to-ploy-hurt-seo-1792423339-216129'),
+      askLabel: 'Asked how to transfer sites',
+      ask: 'His clients want their own Ploy accounts, and he was unsure who gets billed during the handover. He was told a transfer takes a support request. ' + link('Thread', C + '06-ploy-support/can-i-transfer-sites-after-publishing-from-my-account-1788969611-651719'),
+      pb: { title: 'Publish Readiness', slug: 'publish-readiness' },
+      fmt: 'meetup',
+      open: 'Your Toronto theatre rebuild drew more replies than any other introduction in the community: Squarespace to Ploy, performance from 16 to 100, classes nearly sold out. In October you offered to walk another member through your results. That is what a partner does.\n\nYou also asked how to hand finished sites to clients who want their own accounts. Today that takes a support request.',
+      bridge: 'We are starting a partner track for people who build on Ploy for clients, and client handover is the first thing I want it to fix.'
+    },
+    {
+      id: 'paco', name: 'Paco V.', first: 'Paco',
+      who: 'Rebuilt a venture studio’s site on Ploy for a client of almost three years',
+      signal: 'Lost images in a client handover',
+      said: 'On 4 November he shared the new site for Fundamental, a venture studio in Latin America. It is the second version his team has built for them. A planned touch-up in Webflow became a full rebuild on Ploy, in less time. ' + link('Thread', C + '04-built-with-ploy/fundamental-s-rebuilt-social-impact-venture-studio-website-1793811515-960589'),
+      askLabel: 'Reported a handover bug',
+      ask: 'The Open Graph images disappeared when the site moved from his workspace to the client’s. Q, a web designer at Ploy, traced it to the old domain in the image address. Paco said he was already working on it.',
+      pb: { title: 'Create a Homepage from Scratch', slug: 'create-homepage' },
+      fmt: 'workshop',
+      open: 'Congratulations on the Fundamental launch. A Webflow touch-up that became a full rebuild on Ploy, in less time, is the story other studios want to hear from a studio.\n\nYou also flagged that the Open Graph images disappeared when the site moved from your workspace to the client’s. Is that fixed? A handover should not break anything.',
+      bridge: 'We are starting a partner track for people who build on Ploy for clients, and I would like you in the first group.'
+    },
+    {
+      id: 'zoe', name: 'Zoe P.', first: 'Zoe',
+      who: 'Bills clients per project and keeps each project in its own workspace',
+      signal: 'Wants usage by workspace',
+      said: 'On 16 October she wrote that she bills her projects to clients and needs to expense the cost of each one. ' + link('Thread', C + '05-feedback-and-requests/provide-credit-usage-reports-by-workspace-1791457301-680629'),
+      askLabel: 'Asked for usage by workspace',
+      ask: 'She wants a credit report per workspace, or a CSV she can sort and paste into her invoicing app. The Usage page filters by user or chat, not by workspace. Jason filed a feature request for her.',
+      pb: { title: 'Website health and usability audit', slug: 'site-review-high-impact-issues' },
+      fmt: 'workshop',
+      open: 'You asked for credit usage by workspace so you can bill each client for their own project. Jason filed the request in October, and I am finding out where it stands.',
+      bridge: 'We are starting a partner track for people who build on Ploy for clients. Invoicing is on its list because of your thread, and I would like you in the first group.'
+    },
+    {
+      id: 'thom', name: 'Thom', first: 'Thom',
+      who: 'Founder of Inference, a marketing agency for B2B SaaS teams',
+      signal: 'Introduction has no reply',
+      said: 'He introduced himself on 13 August: an agency focused on AI adoption, growth and brand, still learning the product and keen to explore more. ' + link('Introduction', C + '02-introductions/introducing-a-b2b-saas-marketing-agency-founder-1786639475-206159'),
+      askLabel: 'No reply since 13 August',
+      ask: 'His introduction has 7 emoji reactions and no reply. He has not posted again.',
+      pb: { title: 'Personalized ABM Pages', slug: 'personalized-abm-pages' },
+      fmt: 'client',
+      open: 'You introduced yourself in August as the founder of Inference, and nobody replied. I am sorry about that.\n\nYou said you were still learning the product. How far did you get, and what would make Ploy useful for your B2B SaaS clients?',
+      bridge: 'We are starting a partner track for agencies that build on Ploy for clients, and I would like Inference in the first group.'
+    },
+    {
+      id: 'jack', name: 'Jack K.', first: 'Jack',
+      who: 'Head of Paid Social at DIGS Marketing, a demand gen agency for B2B SaaS',
+      signal: 'Introduction has no reply',
+      said: 'He introduced himself on 13 August and the same day shared b2bads.com, a side project he builds on Ploy. ' + link('Introduction', C + '02-introductions/introducing-a-paid-social-leader-building-with-ploy-1786586142-326499') + ' · ' + link('b2bads.com thread', C + '04-built-with-ploy/building-the-b2bads-com-side-project-with-ploy-1786586203-821579'),
+      askLabel: 'No reply since 13 August',
+      ask: 'The side project thread got replies from three Ploy staff. The introduction, where he says he runs LinkedIn and Meta ads for agency clients, has 9 emoji reactions and no reply.',
+      pb: { title: 'Ad Campaign ROI Report', slug: 'ad-campaign-roi-report' },
+      fmt: 'workshop',
+      open: 'You introduced yourself in August as Head of Paid Social at DIGS Marketing. Your b2bads.com thread got replies. Your introduction never did, and I am sorry about that.\n\nHow is b2bads going? And where could Ploy fit in the LinkedIn and Meta work you run for DIGS clients?',
+      bridge: 'We are starting a partner track for agencies, and I would like DIGS in the first group.'
+    }
+  ];
+
+  var FORMATS = {
+    workshop: {
+      label: 'Workshop',
+      pitch: function (p) { return 'As a first step, would you host a 45-minute workshop for other builders here, running the "' + p.pb.title + '" PloyBook live on a real site? We bring the invite page, the deck and the recording.'; }
+    },
+    client: {
+      label: 'Client session',
+      pitch: function (p) { return 'As a first step, could we help you run a private session for your own clients, built around the "' + p.pb.title + '" PloyBook? We bring a co-branded invite page and the follow-up email. You keep every lead.'; }
+    },
+    meetup: {
+      label: 'Local meetup',
+      pitch: function (p) { return 'As a first step, would you host a small meetup in your city for people building on Ploy, with a live run of the "' + p.pb.title + '" PloyBook? We bring the invite page and pay for the room.'; }
+    }
+  };
+
+  function pbLink(p) { return link(p.pb.title, P + p.pb.slug); }
+
+  function buildDraft(p, fmt) {
+    return 'Hi ' + p.first + ',\n\n' + p.open + '\n\n' + p.bridge + ' ' + FORMATS[fmt].pitch(p) + '\n\nDo you have 20 minutes this week?';
+  }
+
+  var KEY = 'ploy-partner-pipeline-v1';
+  var state = { selected: null, fmt: {}, invited: {}, edits: {} };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      if (saved.selected === '' || PEOPLE.some(function (p) { return p.id === saved.selected; })) state.selected = saved.selected;
+      state.fmt = saved.fmt || {};
+      state.invited = saved.invited || {};
+      state.edits = saved.edits || {};
+    }
+  } catch (e) { /* storage unavailable: start fresh */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $('list'), detailEl = $('detail'), draftEl = $('draft');
+  var boardEl = detailEl.parentNode;
+  var narrow = window.matchMedia('(max-width: 860px)');
+  var hash = (location.hash || '').slice(1);
+  if (PEOPLE.some(function (p) { return p.id === hash; })) state.selected = hash;
+  if (state.selected === null) state.selected = narrow.matches ? '' : PEOPLE[0].id;
+
+  function person(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
+  function fmtOf(p) { return FORMATS[state.fmt[p.id]] ? state.fmt[p.id] : p.fmt; }
+  function editKey(p) { return p.id + ':' + fmtOf(p); }
+
+  PEOPLE.forEach(function (p) {
+    var li = document.createElement('li');
+    li.id = 'li-' + p.id;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'row';
+    b.id = 'row-' + p.id;
+    b.innerHTML = '<span class="name"></span><span class="signal"></span><span class="mark" aria-hidden="true">✓</span><span class="chev" aria-hidden="true">⌄</span>';
+    b.querySelector('.name').textContent = p.name;
+    b.querySelector('.signal').textContent = p.signal;
+    b.addEventListener('click', function () {
+      state.selected = (narrow.matches && state.selected === p.id) ? '' : p.id;
+      save(); render(true);
+    });
+    li.appendChild(b);
+    listEl.appendChild(li);
+  });
+
+  function fit() { draftEl.style.height = 'auto'; draftEl.style.height = (draftEl.scrollHeight + 2) + 'px'; }
+
+  function place() {
+    detailEl.hidden = !state.selected;
+    if (!state.selected) return;
+    if (narrow.matches) {
+      var li = $('li-' + state.selected);
+      if (detailEl.parentNode !== li) li.appendChild(detailEl);
+    } else if (detailEl.parentNode !== boardEl) {
+      boardEl.appendChild(detailEl);
+    }
+    fit();
+  }
+
+  function render(fromClick) {
+    if (!narrow.matches && !state.selected) state.selected = PEOPLE[0].id;
+    PEOPLE.forEach(function (q) {
+      var row = $('row-' + q.id);
+      row.setAttribute('aria-current', q.id === state.selected ? 'true' : 'false');
+      row.classList.toggle('invited', !!state.invited[q.id]);
+      row.setAttribute('aria-label', q.name + '. ' + q.signal + (state.invited[q.id] ? '. Invited' : ''));
+    });
+    if (!state.selected) { place(); return; }
+    var p = person(state.selected), fmt = fmtOf(p);
+    $('d-name').textContent = p.name;
+    $('d-who').textContent = p.who;
+    $('d-said').innerHTML = p.said;
+    $('d-asklabel').textContent = p.askLabel;
+    $('d-ask').innerHTML = p.ask;
+    Array.prototype.forEach.call($('seg').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-fmt') === fmt ? 'true' : 'false');
+    });
+    $('d-session').innerHTML = 'on the PloyBook ' + pbLink(p);
+    var k = editKey(p);
+    draftEl.value = typeof state.edits[k] === 'string' ? state.edits[k] : buildDraft(p, fmt);
+    var inv = !!state.invited[p.id];
+    $('invited').setAttribute('aria-pressed', inv ? 'true' : 'false');
+    $('invited').textContent = inv ? 'Invited ✓' : 'Mark invited';
+    place();
+    if (fromClick && narrow.matches && state.selected) {
+      var top = $('row-' + p.id).getBoundingClientRect().top + window.pageYOffset - 8;
+      window.scrollTo(0, top);
+    }
+  }
+
+  Array.prototype.forEach.call($('seg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      state.fmt[state.selected] = b.getAttribute('data-fmt');
+      save(); render(false);
+    });
+  });
+
+  draftEl.addEventListener('input', function () {
+    var p = person(state.selected);
+    var k = editKey(p);
+    if (draftEl.value === buildDraft(p, fmtOf(p))) delete state.edits[k]; else state.edits[k] = draftEl.value;
+    fit();
+    save();
+  });
+
+  var copyTimer;
+  function copied() {
+    var b = $('copy');
+    b.textContent = 'Copied';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+  }
+  $('copy').addEventListener('click', function () {
+    var text = draftEl.value;
+    function fallback() {
+      draftEl.focus(); draftEl.select();
+      try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+      copied();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied, fallback);
+    } else { fallback(); }
+  });
+
+  $('invited').addEventListener('click', function () {
+    if (state.invited[state.selected]) delete state.invited[state.selected]; else state.invited[state.selected] = true;
+    save(); render(false);
+  });
+
+  function relayout() { render(false); }
+  if (narrow.addEventListener) narrow.addEventListener('change', relayout); else if (narrow.addListener) narrow.addListener(relayout);
+  window.addEventListener('resize', function () { if (state.selected) fit(); });
+  render(false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.selected) fit(); });
+})();
+</script>
+</body>
+</html>
